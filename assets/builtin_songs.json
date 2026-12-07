@@ -1,0 +1,12 @@
+[
+  {"id": 1, "title": "예시곡 1", "artist": "예시 가수 A", "keywords": ["새벽", "드라이브"]},
+  {"id": 2, "title": "예시곡 2", "artist": "예시 가수 A", "keywords": ["새벽", "비 오는 날"]},
+  {"id": 3, "title": "예시곡 3", "artist": "예시 가수 B", "keywords": ["운동"]},
+  {"id": 4, "title": "예시곡 4", "artist": "예시 가수 B", "keywords": ["운동", "드라이브"]},
+  {"id": 5, "title": "예시곡 5", "artist": "예시 가수 C", "keywords": ["공부", "휴식"]},
+  {"id": 6, "title": "예시곡 6", "artist": "예시 가수 C", "keywords": ["공부"]},
+  {"id": 7, "title": "예시곡 7", "artist": "예시 가수 D", "keywords": ["휴식", "비 오는 날"]},
+  {"id": 8, "title": "예시곡 8", "artist": "예시 가수 D", "keywords": ["드라이브"]},
+  {"id": 9, "title": "예시곡 9", "artist": "예시 가수 E", "keywords": ["새벽", "공부", "휴식"]},
+  {"id": 10, "title": "예시곡 10", "artist": "예시 가수 E", "keywords": ["운동", "새벽"]}
+]

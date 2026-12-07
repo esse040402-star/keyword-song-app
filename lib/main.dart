@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'data/song_store.dart';
-import 'screens/home_screen.dart';
+import 'screens/main_tabs.dart';
 import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final store = await SongStore.load();
+  final builtinSongs = await SongStore.loadBuiltinSongs(rootBundle);
+  final store = await SongStore.load(builtinSongs: builtinSongs);
   runApp(KeywordPlaylistApp(store: store));
 }
 
@@ -31,7 +33,7 @@ class KeywordPlaylistApp extends StatelessWidget {
           ),
         ),
       ),
-      home: HomeScreen(store: store),
+      home: MainTabs(store: store),
     );
   }
 }

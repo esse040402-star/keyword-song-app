@@ -2,8 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../data/preset_keywords.dart';
 import '../data/song_store.dart';
+import '../models/song.dart';
 import '../theme.dart';
 import '../widgets/keyword_widgets.dart';
+
+/// 곡 추가 화면을 열고, 곡을 추가하면 안내를 띄운다.
+Future<void> openAddSongScreen(BuildContext context, SongStore store) async {
+  final added = await Navigator.of(
+    context,
+  ).push<Song>(MaterialPageRoute(builder: (_) => AddSongScreen(store: store)));
+  if (added != null && context.mounted) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text("'${added.title}'을(를) 추가했어요")));
+  }
+}
 
 /// 곡 추가 화면: 제목 + 키워드(선택/직접 입력) → 추가 (F1·F2).
 class AddSongScreen extends StatefulWidget {
@@ -66,7 +78,10 @@ class _AddSongScreenState extends State<AddSongScreen> {
               ),
               onChanged: (_) {
                 if (_errors.contains(AddSongError.emptyTitle)) {
-                  setState(() => _errors = {..._errors}..remove(AddSongError.emptyTitle));
+                  setState(
+                    () =>
+                        _errors = {..._errors}..remove(AddSongError.emptyTitle),
+                  );
                 }
               },
             ),
@@ -96,7 +111,10 @@ class _AddSongScreenState extends State<AddSongScreen> {
               decoration: const InputDecoration(hintText: '예: 카페, 집중'),
               onChanged: (_) {
                 if (_errors.contains(AddSongError.noKeyword)) {
-                  setState(() => _errors = {..._errors}..remove(AddSongError.noKeyword));
+                  setState(
+                    () =>
+                        _errors = {..._errors}..remove(AddSongError.noKeyword),
+                  );
                 }
               },
             ),
@@ -134,14 +152,14 @@ class _AddSongScreenState extends State<AddSongScreen> {
   }
 
   Widget _label(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 8, left: 2),
-        child: Text(
-          text,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 8, left: 2),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: AppColors.textSecondary,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
 }
