@@ -1,6 +1,6 @@
 # 작업 검증 체크리스트 — 미구현 기능 구현 (PRD 2026-11-09 기준)
 
-상태: 진행 중 — 8번(HANDOFF.md) 작성·사실 확인 완료, 커밋·푸시 중. F1~F11은 main에 푸시 완료(`85b9dfe`, `fdee99f`), F12는 보류(사용자: 나중에)
+상태: 완료 — 8번 HANDOFF.md main 푸시(`223b203`). 저장소 이름 표기 수정분은 아직 커밋 안 함. F1~F11은 main에 푸시 완료(`85b9dfe`, `fdee99f`), F12는 보류(사용자: 나중에)
 갱신일: 2026-12-07
 근거: 사용자 채팅 지시, `PRD_2026-12-07.md`(Downloads), `AGENTS.md`
 
@@ -27,7 +27,7 @@
 | 4 | F10·F11 붙여넣기·곡 삭제 (AC17) | [x] | 사용자 "응, 추천안대로" 후 구현. 테스트 7개 추가(AC17, 줄 정리, 키워드 없이 거절, 이미 있는 제목, 삭제 반영, 삭제 취소, 삭제 후 재시작·빈 폴더 사라짐) → `flutter test` 39개 통과, `dart analyze lib test` No issues. **브라우저 직접 확인은 안 함**. 사용자 결정(추천안): 붙여넣은 곡은 미리보기에서 공통 키워드 1개 이상 필수 / 한 줄 전체 = 제목(아티스트 없음) / + 선택 창 세 번째 항목 [여러 곡 붙여넣기] / 이미 내 곡에 있는 제목은 "이미 내 곡에 있어요" 표시 + 체크 꺼 둠. 삭제: 곡 상세 맨 아래 버튼 → 확인 창 → 모든 플레이리스트에서도 빠짐 |
 | 5 | F12 외부 API 추천 | 보류 | 사용자 결정(2026-12-07): "F12는 나중에". 다시 시작할 때 PRD 9장 조건(무료 여부, 이용 조건, 교수님 확인, 키 노출)부터 확인 |
 | 6 | F9 저장에 플레이리스트 포함 (AC16) | [x] | `playlists_v1` 키에 따로 저장, 재시작 테스트 통과, 한쪽 데이터만 망가져도 다른 쪽은 살림 |
-| 8 | (추가 요청) 다른 PC의 Claude용 작업 정리 파일 | [ ] 푸시 대기 | `.agents/HANDOFF.md` 작성(시작 순서, 프로젝트 요약, F1~F11·사용자 결정, 남은 작업 F12·브라우저 확인, 코드 구조, 작업 규칙, 실행 방법, 새 PC 주의점). PRD 기능표·`playlistNameError`·README 44줄과 대조해 F1/F2/F4 설명 바로잡음. 사용자 결정: `.agents/HANDOFF.md`로 만들어 커밋·푸시(이 체크리스트 수정도 함께), 내용은 앱 작업 + PC 설정 주의점 + 작업 규칙 |
+| 8 | (추가 요청) 다른 PC의 Claude용 작업 정리 파일 | [x] | 실제 터미널 `git push` → `fdee99f..223b203 main -> main`, `origin/main` = `223b203` 확인. `.agents/HANDOFF.md` 작성(시작 순서, 프로젝트 요약, F1~F11·사용자 결정, 남은 작업 F12·브라우저 확인, 코드 구조, 작업 규칙, 실행 방법, 새 PC 주의점). PRD 기능표·`playlistNameError`·README 44줄과 대조해 F1/F2/F4 설명 바로잡음. 사용자 결정: `.agents/HANDOFF.md`로 만들어 커밋·푸시(이 체크리스트 수정도 함께), 내용은 앱 작업 + PC 설정 주의점 + 작업 규칙 |
 | 7 | 커밋 2개 + main 푸시 (`pubspec.lock`, `ios/macos/linux/windows` 제외) | [x] | `85b9dfe`(chore: SDK·AGENTS.md·analysis_options), `fdee99f`(feat), 실제 터미널 `git push` → `f2ebfd3..fdee99f main -> main`, `origin/main` = `fdee99f` 확인. 이 줄과 상태 줄 갱신은 푸시 뒤라 커밋 안 됨 | 사용자 "응, 커밋+푸시". 푸시 전에 원격에 새 커밋 `f2ebfd3`(AGENTS.md 검수 규칙) 발견 → 겹치지 않아 먼저 받고(fast-forward) 그 위에 커밋 |
 
 ## 필수 검수 (F1~F11 완료 보고 전, 2026-12-07)
@@ -47,6 +47,7 @@
 | 4차 | 정적 분석·동작 검증 (F10·F11 후) | 통과 | — | `flutter test` 39개 통과, `dart analyze lib test` No issues |
 | 5차 | 정적 분석·동작 검증 (원격 `f2ebfd3` 받은 뒤, 커밋 전) | 통과 | — | 다시 실행: `dart analyze lib test` No issues, `flutter test` 39개 통과 |
 | 6차 | 8번 HANDOFF.md 내용 사실 대조 | 실패→수정 | 초안의 F1·F2·F4 설명이 PRD 기능표와 다름(기억으로 씀) | PRD 표대로 고침, F12 설명·PRD 9장 조건 추가. Dart 코드 변경 없음 → analyze/test 대상 아님 |
+| 7차 | 8번 푸시 후 재확인 | 실패→수정 | HANDOFF.md에 저장소 이름을 `keyword_song_app`으로 적음, 실제는 `keyword-song-app`(푸시 출력 URL) | 로컬에서 고침, 커밋은 사용자 확인 후 |
 
 ## 생성·수정 파일
 
